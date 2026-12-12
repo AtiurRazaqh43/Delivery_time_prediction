@@ -17,6 +17,7 @@ DeliverIQ is a Streamlit web application that estimates food delivery time in mi
 .
 |-- main.py                       # Streamlit application
 |-- Random_Forest.ipynb           # Data analysis, training, tuning, and model saving
+|-- Food_Delivery_Times.csv       # Dataset used by the training notebook
 |-- food_delivery_model.pkl       # Trained model bundle used by the app
 |-- optimized_rf_model.pkl        # Additional saved Random Forest model
 |-- requirements.txt               # Python dependencies
@@ -83,7 +84,7 @@ Streamlit will print a local URL, usually `http://localhost:8501`.
 ## Retrain the Model
 
 1. Open `Random_Forest.ipynb` in Jupyter Notebook, JupyterLab, or Google Colab.
-2. Place `Food_Delivery_Times.csv` in the notebook's working directory.
+2. Run the notebook from the project directory so it can access the included `Food_Delivery_Times.csv`. If using another working directory or Google Colab, upload the CSV there.
 3. Install the notebook dependencies used by the notebook:
 
 ```bash
@@ -91,9 +92,8 @@ python -m pip install pandas numpy seaborn matplotlib scipy scikit-learn
 ```
 
 4. Run the notebook cells in order.
-5. Save `Food_Delivery_Times.csv` and `Random_Forest.ipynb` from the Colab environment or workspace.
-6. Confirm that the final model-saving cell creates `food_delivery_model.pkl`.
-7. Keep `food_delivery_model.pkl` beside `main.py` for the Streamlit app.
+5. Confirm that the final model-saving cell creates `food_delivery_model.pkl`.
+6. Keep `food_delivery_model.pkl` beside `main.py` for the Streamlit app.
 
 The notebook removes `Order_ID`, handles missing values, encodes categorical fields with `LabelEncoder`, trains a Random Forest Regressor, tunes the model with `GridSearchCV`, and saves an optimized model bundle.
 
@@ -111,7 +111,7 @@ The training notebook expects a CSV named `Food_Delivery_Times.csv` with these c
 - `Courier_Experience_yrs`
 - `Delivery_Time_min`
 
-`Food_Delivery_Times.csv` is not currently included in the repository, so it must be obtained separately before retraining.
+The repository includes `Food_Delivery_Times.csv` for retraining the model. The Streamlit app uses the saved model bundle and does not need to load the CSV.
 
 ## Evaluation
 
